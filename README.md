@@ -81,8 +81,7 @@ The skill triggers on requests like:
 - `what's next`
 - `action items`
 - `summarize this into next steps`
-- `สรุป next step`
-- `ต่อไปทำอะไร`
+- `what should I do now`
 
 ### Scope
 
@@ -124,7 +123,7 @@ If it finds several unrelated threads, it lists the top 2-3 with a few steps eac
 - **Done work is dropped.** Completed items are mentioned only when a next step depends on them.
 - **Questions are not steps.** An undecided item becomes either a decision action ("Decide A vs B") or an entry under Open questions.
 - **Big items are split.** Anything larger than about half a day is broken into smaller steps.
-- **Your language.** Claude replies in the language you write in and keeps technical terms in English.
+- **Your language.** Claude replies in the language you write in, translates the section labels, and keeps technical terms in English.
 
 ## Customize
 

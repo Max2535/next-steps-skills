@@ -1,6 +1,6 @@
 ---
 name: next-steps
-description: Use when the user asks to summarize a conversation, document, or work session into next steps / action items (e.g. "สรุป next step", "ต่อไปทำอะไร", "what's next", "action items").
+description: Use when the user asks to summarize a conversation, document, or work session into next steps / action items (e.g. "what's next", "next steps", "action items", "what should I do now"), including when asked with no context.
 ---
 
 # Next Steps
@@ -45,14 +45,14 @@ When the scope comes from step 3:
 ## Output format
 
 ```
-**สถานะตอนนี้:** <one line: where things stand>
+**Status:** <one line: where things stand>
 **Source:** <only when the scope came from session state or memory>
 
 **Next steps**
 1. <action> — done when <criterion> [owner] [depends on: #n, if any]
 2. ...
 
-**รอตัดสินใจ / Open questions**
+**Open questions**
 - <question> — blocks #n
 
 **Later**
@@ -69,4 +69,4 @@ When the scope comes from step 3:
 - Do not invent deadlines, owners, or estimates. Include them only when stated in the scope.
 - An open question is not a step. Either write it as a decision action ("Decide A vs B") or list it under Open questions with the step it blocks.
 - No recap of the discussion beyond the one-line status. No closing summary.
-- Reply in the user's language (Thai when they write Thai) and keep technical terms in English.
+- Reply in the user's language, translating the section labels (Status, Source, Next steps, Open questions, Later) into it. Keep technical terms in English.
