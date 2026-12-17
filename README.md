@@ -1,6 +1,6 @@
 # claude-skills
 
-Personal Claude skills. One folder per skill, each with a `SKILL.md`.
+Skills for Claude (Claude Code and claude.ai). One folder per skill, each with a `SKILL.md`.
 
 | Skill | Purpose |
 |---|---|
@@ -8,5 +8,29 @@ Personal Claude skills. One folder per skill, each with a `SKILL.md`.
 
 ## Install
 
-- Claude Code: copy a skill folder into `~/.claude/skills/` (or `.claude/skills/` in a repo).
-- claude.ai: zip the skill folder and upload it as a skill.
+### Claude Code
+
+```bash
+git clone https://github.com/Max2535/claude-skills
+cp -r claude-skills/next-steps ~/.claude/skills/      # all projects
+# or: cp -r claude-skills/next-steps .claude/skills/  # current repo only
+```
+
+### claude.ai
+
+Zip the skill folder (`next-steps/` with `SKILL.md` inside) and upload it as a skill.
+
+## Usage
+
+Ask for next steps in any conversation, for example:
+
+- `สรุป next step`
+- `ต่อไปทำอะไร`
+- `what's next`
+- `action items`
+
+Output: a one-line status, up to 7 ordered steps (each with a done criterion), then open questions and a "Later" list when they exist.
+
+## License
+
+MIT
