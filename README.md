@@ -1,4 +1,4 @@
-# claude-skills
+# next-steps-skills
 
 Skills for Claude (Claude Code and claude.ai). One folder per skill, each with a `SKILL.md`.
 
@@ -11,9 +11,9 @@ Skills for Claude (Claude Code and claude.ai). One folder per skill, each with a
 ### Claude Code
 
 ```bash
-git clone https://github.com/Max2535/claude-skills
-cp -r claude-skills/next-steps ~/.claude/skills/      # all projects
-# or: cp -r claude-skills/next-steps .claude/skills/  # current repo only
+git clone https://github.com/Max2535/next-steps-skills
+cp -r next-steps-skills/next-steps ~/.claude/skills/      # all projects
+# or: cp -r next-steps-skills/next-steps .claude/skills/  # current repo only
 ```
 
 ### claude.ai
