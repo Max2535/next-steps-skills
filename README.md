@@ -35,6 +35,7 @@ Later
 | Section | Content |
 |---|---|
 | Status | One line on where things stand |
+| Source | Where the steps came from, shown only when they were drawn from session state or memory |
 | Next steps | Up to 7 actions, ordered by dependency, then impact |
 | Open questions | Undecided items, each tagged with the step it blocks |
 | Later | Overflow and anything not needed yet |
@@ -83,15 +84,42 @@ The skill triggers on requests like:
 - `สรุป next step`
 - `ต่อไปทำอะไร`
 
-By default it covers the entire current conversation, including attached files and tool results. Point it at something narrower when you need to:
+### Scope
+
+The skill picks its scope in this order:
+
+| You do this | It uses |
+|---|---|
+| Name a target (`next steps for the migration plan only`) | Only that target |
+| Ask at the end of a working session | The whole conversation, including attached files and tool results |
+| Ask in a fresh or nearly empty session without naming anything | Session state and memory |
+
+### Asking with no context
+
+Open a new session and type `what's next` with nothing else. Instead of asking what you mean, Claude looks at what it can already see:
+
+- **Session state**: the task list, project docs (`CLAUDE.md`, `README`, `TASKS`/`TODO` files), and the working directory (`git status`, current branch, recent commits, uncommitted changes).
+- **Memory**: memory files, project memory, and past chats, when the session has access to them.
+
+It then recommends next steps and tells you where they came from:
 
 ```
-next steps for the migration plan only
+Status: Billing webhook handler is half done; tests for the retry path are missing.
+Source: uncommitted changes on branch feat/billing + last session on Stripe webhooks
+
+Next steps
+1. Finish the retry branch in webhook_handler.go — done when failed deliveries are re-queued with backoff [me]
+2. Add tests for the retry path — done when duplicate and out-of-order events are covered [Claude] [depends on: #1]
+3. Rotate the webhook signing secret before deploy (from memory, unverified) — done when staging accepts a signed test event [me]
 ```
+
+If it finds several unrelated threads, it lists the top 2-3 with a few steps each and asks which one to expand. If it finds nothing, it asks one question.
 
 ## How it decides
 
 - **Grounded.** Every step traces back to something in scope. Steps Claude adds on its own are marked `(suggested)`.
+- **Memory is checked, not trusted.** Steps drawn from memory are verified when that is cheap, and tagged `(from memory, unverified)` when it is not.
+- **Work context only.** Personal or sensitive details found in memory are left out unless you raised them.
 - **Nothing invented.** Deadlines, owners, and estimates appear only when they were stated.
 - **Done work is dropped.** Completed items are mentioned only when a next step depends on them.
 - **Questions are not steps.** An undecided item becomes either a decision action ("Decide A vs B") or an entry under Open questions.

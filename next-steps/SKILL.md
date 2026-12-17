@@ -9,9 +9,22 @@ Turn everything in scope into a short, ordered list of concrete actions. The out
 
 ## Scope
 
-- Default scope: the entire current conversation, including attached files and tool results.
-- If the user points at something specific (a document, a thread, a meeting note, a repo state), use only that.
-- If the scope is empty or too thin to produce real actions, say so in one line and ask what to summarize.
+Resolve the scope in this order and stop at the first one that yields real material:
+
+1. **Explicit target.** The user points at something specific (a document, a thread, a meeting note, a repo state). Use only that.
+2. **Current conversation.** It contains substantive work: decisions, unfinished tasks, open questions. Use all of it, including attached files and tool results.
+3. **Nothing specified and the conversation is empty or thin.** Do not ask what to summarize. Gather context yourself and recommend next steps from it:
+   - **Session state**: the task list, project docs and instructions (CLAUDE.md, README, TASKS/TODO files), and the working directory when there is one (`git status`, current branch, recent commits, uncommitted changes, failing tests).
+   - **Memory**: memory files and project memory, plus past-chat search or recent-chat tools when the session has them. Look for ongoing areas, unfinished work, pending decisions, and stated plans.
+4. **Still nothing.** Say so in one line and ask one question about what the user is working on.
+
+When the scope comes from step 3:
+
+- Add a `Source:` line under the status naming where the steps came from (for example "last session on the auth migration", "uncommitted changes on branch feat/billing").
+- Memory can be stale. Verify anything cheap to check (file exists, branch state, whether a task is already done) before listing it. Tag what could not be verified with `(from memory, unverified)`.
+- If the context shows one clearly most recent or most active thread, give the full list for that thread.
+- If it shows several unrelated threads, do not merge them. Show the top 2-3 threads with 1-3 steps each, most recently active first, and ask which one to expand.
+- Use only work and project context. Leave out personal or sensitive details found in memory unless the user raised them in this conversation.
 
 ## Process
 
@@ -33,6 +46,7 @@ Turn everything in scope into a short, ordered list of concrete actions. The out
 
 ```
 **สถานะตอนนี้:** <one line: where things stand>
+**Source:** <only when the scope came from session state or memory>
 
 **Next steps**
 1. <action> — done when <criterion> [owner] [depends on: #n, if any]
@@ -51,7 +65,7 @@ Turn everything in scope into a short, ordered list of concrete actions. The out
 
 ## Rules
 
-- Every step must be traceable to something in the scope. A step that was not discussed but is clearly needed is allowed only when marked `(suggested)`.
+- Every step must be traceable to something in the scope: the conversation, the session state, or memory. A step that has no such source but is clearly needed is allowed only when marked `(suggested)`.
 - Do not invent deadlines, owners, or estimates. Include them only when stated in the scope.
 - An open question is not a step. Either write it as a decision action ("Decide A vs B") or list it under Open questions with the step it blocks.
 - No recap of the discussion beyond the one-line status. No closing summary.
